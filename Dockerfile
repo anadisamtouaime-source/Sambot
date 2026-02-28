@@ -1,16 +1,16 @@
-FROM node:20-bullseye-slim
+FROM node:lts-buster
 
-RUN apt-get update && apt-get install -y \
-    ffmpeg \
-    git \
-    && rm -rf /var/lib/apt/lists/*
+# Clone bot from GitHub
+RUN git clone https://github.com/popkidmd/POPKID-MD.git /root/popkid-md-bot
 
-RUN git clone https://github.com/Ainz-devs/OVL-MD-V2.git /ovl_bot
+# Set working directory
+WORKDIR /root/popkid-md-bot
 
-WORKDIR /ovl_bot
+# Install dependencies
+RUN npm install && npm install -g pm2
 
-RUN npm install
+# Expose port
+EXPOSE 9090
 
-EXPOSE 8000
-
-CMD ["npm", "run", "Ovl"]
+# Start the bot
+CMD ["npm", "start"]
